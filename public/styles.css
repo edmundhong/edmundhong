@@ -982,6 +982,12 @@ h1 em {
   height:80%;
 }
 
+.colour-hunting-art {
+  width:100%;
+  max-width:360px;
+  height:auto;
+}
+
 .directory-card .card-cta {
   margin-top:28px;
 }

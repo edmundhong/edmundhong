@@ -950,6 +950,19 @@ h1 em {
   background:var(--tag-bg);
 }
 
+.gift-mark {
+  display:grid;
+  place-items:center;
+  width:124px;
+  aspect-ratio:1;
+  border:1px solid var(--art-line);
+  border-radius:24px;
+  background:var(--art-surface);
+  box-shadow:9px 12px 0 var(--shadow);
+  font-size:64px;
+  transform:rotate(-6deg);
+}
+
 .split-mark {
   font:normal 65px var(--serif);
   color:var(--art-blue);

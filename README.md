@@ -14,40 +14,31 @@ My Trips remains accessible directly at `/mytrips/` through the redirects and pr
 
 Publish changes by fetching the latest GitHub changes, integrating them, then committing and pushing to GitHub. Vercel automatically deploys the production branch. Do not publish directly with the Vercel CLI.
 
-Import this repository into Vercel using the Other framework preset, no build command, and `public` as the output directory. Only `public/` is published.
-
-The initial `vercel.json` serves the homepage only. The application links require the routing configuration below before they work on this project's domain.
-
-1. Deploy WeSplit and obtain its stable production `*.vercel.app` domain. Verify that WeSplit serves `/wesplit` directly.
-2. Replace the `REPLACE-WESPLIT` hostnames in `vercel.example.json` with that verified domain, then copy its contents into `vercel.json`.
-3. Deploy this project and test `/`, `/apps/`, and `/wesplit` on its Vercel domain. Check application assets, navigation, and WeSplit's API calls as well.
-4. Once verified, move the `edmundhong.com` domain assignment from its current Vercel project to this project. Review any `www` alias separately.
-
-Never use `edmundhong.com` as a rewrite destination here: that would route requests back to this project. WeSplit already has Next.js `basePath: '/wesplit'`, so its prefix must be retained.
-
-Routing reference: [Vercel: multiple projects under one domain](https://vercel.com/kb/guide/how-can-i-serve-multiple-projects-under-a-single-domain).
+Use the Other framework preset and Node.js 22 or newer. Vercel builds the journal into `public/journal-build/` and runs the narrow authentication proxy in `api/studio-auth.js`. The proxy only accepts Studio endpoints. The homepage, apps directory and Studio are served from `public/`. Existing app rewrites are in `vercel.json`. Use the upstream app hosts as destinations to avoid loops.
 
 ## Local preview
 
-Run `python -m http.server 8000 --directory public` and open `http://localhost:8000`. The apps directory is at `http://localhost:8000/apps/`. Python previews these static pages; it does not apply Vercel proxy rules, so the WeSplit and Formula 1 Lab destinations require the deployed site.
+Install with `npm ci --include=dev --ignore-scripts`. Run `npm run preview -- --demo` for a disposable journal on [the homepage](http://127.0.0.1:4317/) and [Studio](http://127.0.0.1:4317/studio/). The demo login appears above the form. It uses in-memory Postgres, temporary files and a simulated session. Restarting clears the demo. Running `npm run preview` without the demo flag connects to the real journal, including writes. Set PORT for a separate preview.
 
-## Homepage design
+Run `npm test` for auth and publication tests, and `npm run build` to rebuild the browser bundles. A plain static server cannot proxy the API.
 
-The homepage and apps directory share `public/styles.css`. Both use local CSS and inline vector illustrations, with no build step or external fonts. The homepage uses a small script to load About Me hashtags from JSON; the initial hashtags remain visible when JavaScript is unavailable or loading fails.
+## Homepage
 
-## Editing About Me hashtags
+The Off screen portrait and four app shortcuts appear first. Select the portrait to reveal the original photo. The journal follows the apps, and `/world/` points to its section. Edit the introduction in `public/index.html` and the alternate Edmund Hong view in `public/portrait.js`. The journal is independent of My Trips.
 
-Edit `public/about.json` to add, remove, or reorder entries in the `attributes` array. For example:
+## Photo journal and Studio
 
-```json
-{
-  "attributes": ["CuriousBuilder", "Traveller", "AlwaysLearning"]
-}
-```
+The dedicated Singapore Neon project is edmundhong-journal. The main branch holds Postgres, Managed Better Auth, the private journal-photos bucket and the journal function. Its public URL is in the Vercel rewrites and the local preview. Database and S3 credentials remain inside Neon. The website does not need a database password.
 
-The page adds `#` automatically, removes spaces, and wraps tags into as many rows as needed on each screen size. Use CamelCase for readable multiword tags. An empty array hides the tags. Preview using the local server above so the browser can load the JSON. The list in `public/index.html` is only a fallback for unavailable JavaScript or a failed JSON request; update it too if you want that fallback to match your latest attributes.
+Email registration is off. Only the user UUID in journal_editor can manage postcards or retrieve unpublished photos. The email filter in the auth proxy is an additional check. For initial access choose **Set or reset password** in the Studio and enter the editor email. Use the emailed code there to choose a password. Changing the editor requires updating both the database assignment and proxy email.
 
-The Instagram card displays the supplied QR screenshot at `public/images/instagram-qr.png` and links to `https://www.instagram.com/edmund_hong/`. CSS frames the white QR card from the original screenshot, hiding the surrounding phone interface. Visitors can scan the QR or click anywhere on the card to open Instagram in a new tab.
+The current database already has [the schema](neon/schema.sql). For a fresh instance, enable Neon Auth before applying it, create the editor in Neon Auth, assign its ID in journal_editor and create a private journal-photos bucket. Deploy the journal function separately when changing `neon/`. Run `node scripts/function.mjs` to package `dist/journal.zip` for Neon Functions, slug journal, Node.js 24. Test draft privacy from a signed-out browser before sharing the first postcard.
+
+Open `/studio/` and choose **New postcard**. Pick up to 12 images, confirm a town and date, and write the story. The studio suggests a nearby town and date when the first image contains readable EXIF. It creates JPEGs and thumbnails on the device. Use JPEG, PNG or WebP if a browser cannot decode the camera format. The globe uses the selected town centre. Change the postcard title for more specific locations.
+
+One unfinished edit is autosaved on the current device. **Save draft** stores a private postcard across devices. Signing out clears the device draft. **Publish** and **Update live** change what visitors see on their next page load. Tap the same pin to cycle through multiple postcards at a location. **Unpublish** moves a published story back to drafts. Deleting a postcard removes its row first, then its photos. A failed file cleanup can leave private objects in Storage.
+
+The place index is generated from [cities.json](https://github.com/lutangar/cities.json) using [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The build joins region labels and converts coordinates to numbers. The globe uses D3, TopoJSON and @d3-maps/atlas.
 
 ## Colour Hunting
 

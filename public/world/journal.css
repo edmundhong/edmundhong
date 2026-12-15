@@ -1,0 +1,432 @@
+#eh-journal {
+  border-top: 1px solid var(--line);
+  padding-top: 1.8%;
+  margin: auto;
+  padding-bottom: 24px;
+  --paper: light-dark(#f5f2e9, #191a18);
+  --ink: light-dark(#191b18, #f7f4eb);
+  --faint: light-dark(#635f59, #bebbb0);
+  --line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --orange: #ff592b;
+  --sea: light-dark(#e5e1d5, #2b2d2c);
+  --land: light-dark(#343833, #d1cdbf);
+  --tilt: 3deg;
+  container-type: inline-size;
+  font:
+    500 15px/1.35 Arial,
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+#eh-journal * {
+  box-sizing: border-box;
+}
+#eh-journal [hidden] {
+  display: none !important;
+}
+#eh-journal button,
+#eh-journal input,
+#eh-journal select,
+#eh-journal textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 44px;
+}
+#eh-journal button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#eh-journal .label,
+#eh-journal .controls,
+#eh-journal .film,
+#eh-journal .thumbs {
+  display: flex;
+  align-items: center;
+}
+#eh-journal .label,
+#eh-journal .controls {
+  justify-content: space-between;
+}
+#eh-journal .mono {
+  font:
+    500 clamp(11px, 1.33cqw, 14px) / 1.34 'Courier New',
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#eh-journal h2 {
+  font:
+    700 7.15cqw/1.05 Arial,
+    sans-serif;
+  letter-spacing: -0.076em;
+  color: var(--ink);
+  padding: 0;
+  text-align: center;
+  margin: 3.2cqw 0 2.4cqw;
+}
+#eh-journal h2 em {
+  color: inherit;
+  font:
+    italic 1.02em/1 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+}
+
+#eh-journal h2 span {
+  color: var(--orange);
+}
+#eh-journal .layout {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  align-items: center;
+  padding: 0 0 3cqw;
+}
+#eh-journal .orb {
+  width: 97%;
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+}
+#eh-journal canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#eh-journal canvas:active {
+  cursor: grabbing;
+}
+#eh-journal .markers {
+  color: var(--land);
+  background-color: var(--sea);
+  border-color: var(--line);
+  outline-color: var(--faint);
+}
+#eh-journal .hint {
+  font-size: 13px;
+  color: var(--faint);
+  text-align: center;
+  width: 97%;
+  margin-top: 0.5cqw;
+}
+#eh-journal .markers button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  min-height: 38px;
+  touch-action: manipulation;
+}
+#eh-journal .markers button:before {
+  content: '';
+  width: clamp(11px, 1.6cqw, 17px);
+  aspect-ratio: 1;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff9ed,
+    0 1px 7px #2413059c;
+  transition: transform 0.2s;
+}
+#eh-journal .markers button:hover:before {
+  transform: scale(1.25);
+}
+#eh-journal .markers button[aria-pressed='true']:before {
+  box-shadow:
+    0 0 0 3px #fff9ed,
+    0 0 0 9px #ff572654;
+}
+#eh-journal .markers span {
+  position: absolute;
+  pointer-events: none;
+  top: calc(50% + 18px);
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: #181915;
+  color: #fffaf4;
+  white-space: nowrap;
+  font-size: clamp(12px, 1.44cqw, 15px);
+  font-weight: 600;
+}
+#eh-journal .photos {
+  position: relative;
+  isolation: isolate;
+  padding: 3% 6% 0;
+}
+#eh-journal .print {
+  display: block;
+  width: 100%;
+  background: #fffdf7;
+  color: #201f1a;
+  box-shadow:
+    0 9px 24px #16130835,
+    0 2px 4px #16130822;
+  transform: rotate(var(--tilt));
+  padding: 3.3%;
+  text-align: left;
+  transition: transform 0.25s;
+  white-space: normal;
+}
+#eh-journal .print:before {
+  content: '';
+  position: absolute;
+  inset: 1.5% 0;
+  background: #e9e4d7;
+  z-index: -1;
+  transform: rotate(-6deg);
+  box-shadow: 0 3px 8px #18141421;
+}
+#eh-journal .front {
+  display: block;
+  position: relative;
+}
+#eh-journal .print {
+  position: relative;
+  transform-style: preserve-3d;
+}
+#eh-journal .print:before {
+  transform: translateZ(-1px) rotate(-6deg);
+}
+#eh-journal .print:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+#eh-journal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+#eh-journal .shot {
+  aspect-ratio: 1.4;
+  height: auto;
+}
+#eh-journal .label {
+  gap: 6px;
+  padding: 4.5% 1.6% 2%;
+  white-space: normal;
+}
+#eh-journal .place {
+  font:
+    italic 3.65cqw/1.12 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+#eh-journal .country {
+  font-size: clamp(11px, 1.27cqw, 14px);
+}
+#eh-journal .reverse {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  min-height: 32.4cqw;
+  padding: 5% 3%;
+  gap: 1.7cqw;
+}
+#eh-journal .stamp {
+  width: 21%;
+  height: auto;
+  aspect-ratio: 1.12;
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  border: 4px dotted #fffdf7;
+  outline: 1px solid #978971;
+  transform: rotate(4deg);
+  background: #d7c6a9;
+}
+#eh-journal .from {
+  width: 70%;
+  padding: 3% 0 8%;
+  font-weight: 600;
+}
+#eh-journal .story {
+  font:
+    italic clamp(17px, 2.45cqw, 27px) / 1.3 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  text-align: left;
+  overflow-wrap: anywhere;
+  width: 100%;
+  white-space: pre-wrap;
+}
+#eh-journal .coords {
+  border-top: 1px solid #bbb6a4;
+  padding-top: 3%;
+  width: 100%;
+  margin-top: auto;
+}
+#eh-journal .controls {
+  gap: 6px;
+  margin: 4.4cqw auto 0;
+  width: 94%;
+}
+#eh-journal .controls button:not(.flip) {
+  font: 400 24px/1 Arial;
+  border: 1px solid var(--line);
+  width: 44px;
+  border-radius: 50%;
+}
+#eh-journal .controls button:not(.flip):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+#eh-journal .flip {
+  font-size: clamp(14px, 1.72cqw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+#eh-journal .flip:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#eh-journal button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#eh-journal .shot {
+  object-fit: cover;
+  background: #e8e3d7;
+}
+#eh-journal .shot.portrait {
+  object-fit: contain;
+}
+#eh-journal .film {
+  padding: 2cqw 0 1cqw;
+  border-top: 1px solid var(--line);
+  gap: 3cqw;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#eh-journal .thumbs {
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#eh-journal .thumbs button {
+  display: block;
+  position: relative;
+  width: clamp(48px, 8.1cqw, 88px);
+  height: clamp(44px, 5.5cqw, 59px);
+  padding: 3px;
+}
+#eh-journal .thumbs button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--orange);
+}
+@container (max-width:575px) {
+  #eh-journal .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 7cqw;
+  }
+  #eh-journal .photos {
+    width: min(88cqw, 410px);
+    padding: 0 2.5%;
+  }
+  #eh-journal h2 {
+    font-size: clamp(32px, 11.6cqw, 54px);
+    line-height: 1.02;
+    margin: 6cqw 0 3cqw;
+  }
+  #eh-journal h2 em {
+    color: inherit;
+    display: block;
+    margin-bottom: -0.06em;
+  }
+  #eh-journal h2 span {
+    display: none;
+  }
+  #eh-journal h2 em:after {
+    content: '.';
+    color: var(--orange);
+  }
+  #eh-journal .earth {
+    width: min(70cqw, 295px);
+  }
+  #eh-journal .orb,
+  #eh-journal .hint {
+    width: 100%;
+  }
+  #eh-journal .markers button {
+    width: 29px;
+    min-height: 29px;
+  }
+  #eh-journal .markers span {
+    font-size: 11px;
+  }
+  #eh-journal .place {
+    font-size: clamp(23px, 7cqw, 36px);
+  }
+  #eh-journal .controls {
+    margin-top: 7cqw;
+  }
+  #eh-journal .film {
+    padding: 4cqw 0 2cqw;
+    gap: 6px;
+  }
+  #eh-journal .thumbs {
+    gap: 5px;
+  }
+  #eh-journal .reverse {
+    min-height: min(69cqw, 320px);
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #eh-journal * {
+    transition: none !important;
+  }
+}
+
+#eh-journal .empty {
+  font:
+    italic 30px/1.2 Georgia,
+    serif;
+  text-align: center;
+}
+#eh-journal .gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#eh-journal .gallery button {
+  width: 44px;
+}
+#eh-journal .gallery button:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--line);
+  border-radius: 50%;
+}
+#eh-journal .gallery button[aria-pressed='true']:before {
+  background: var(--orange);
+}
+#eh-journal .place,
+#eh-journal .country {
+  overflow-wrap: anywhere;
+}
+#eh-journal .country {
+  text-align: right;
+  max-width: 40%;
+}
+#eh-journal .markers span {
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#eh-journal .photos {
+  min-width: 0;
+}

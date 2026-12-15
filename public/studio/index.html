@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Photo studio — Edmund Hong</title>
+    <link rel="icon" href="/favicon.ico" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/studio/studio.css" />
+    <script type="module" src="/journal-build/studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="by"><span></span>Edmund Hong</a>
+      <nav>
+        <a href="/#eh-journal">View journal ↗</a><button id="logout" hidden>Sign out</button>
+      </nav>
+    </header>
+    <main>
+      <form id="login" hidden>
+        <small>Private studio</small>
+        <h1>Welcome <i>back.</i></h1>
+        <label>Email<input required type="email" name="email" autocomplete="username" /></label>
+        <label
+          >Password<input required type="password" name="password" autocomplete="current-password"
+        /></label>
+        <button class="primary">Sign in →</button>
+        <button type="button" id="open-recovery">Set or reset password</button>
+      </form>
+      <form id="recovery" hidden>
+        <small>Private studio</small>
+        <h1>Set a <i>password.</i></h1>
+        <label
+          >Email<input type="email" id="recovery-email" autocomplete="username" required
+        /></label>
+        <button id="send-code" class="primary">Email me a code</button>
+        <fieldset id="verify" disabled hidden>
+          <label
+            >Email code<input
+              id="otp"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              required
+          /></label>
+          <label
+            >New password (at least 12 characters)<input
+              type="password"
+              id="new-password"
+              autocomplete="new-password"
+              minlength="12"
+              maxlength="128"
+              required
+          /></label>
+          <button class="primary" id="save-password">Save password</button>
+        </fieldset>
+        <button type="button" id="cancel-reset">Back to sign in</button>
+      </form>
+      <p id="status" role="status">Opening the studio…</p>
+      <section id="library" hidden>
+        <div class="bar">
+          <h1>My <i>postcards.</i></h1>
+          <button class="primary" id="new">＋ New postcard</button>
+        </div>
+        <button id="resume" hidden>Continue unsaved changes on this device →</button>
+        <div id="cards"></div>
+      </section>
+      <form id="editor" hidden>
+        <button id="back" type="button">← All postcards</button>
+        <h1 id="title"></h1>
+        <fieldset>
+          <div class="inputs">
+            <label class="upload"
+              ><input id="upload" type="file" multiple accept="image/*" />＋ Choose photos</label
+            >
+            <p class="hint">Up to 12 photos. Tap a photo to preview it. The first is your cover.</p>
+            <div id="photos"></div>
+            <label
+              >Place<input
+                type="search"
+                id="search"
+                autocomplete="off"
+                required
+                placeholder="Search for a city or town"
+            /></label>
+            <div id="matches"></div>
+            <p id="suggestion" class="hint"></p>
+            <label
+              >Postcard title<input
+                id="place"
+                maxlength="80"
+                required
+                placeholder="City, island or neighbourhood"
+            /></label>
+            <label>Date<input type="date" required id="date" /></label>
+            <label
+              >Story<textarea
+                rows="5"
+                maxlength="1200"
+                id="story"
+                placeholder="What do you want to remember?"
+              ></textarea>
+            </label>
+            <p id="draft" role="status"></p>
+          </div>
+          <div class="preview">
+            <div class="paper">
+              <div class="image">
+                <img id="cover" alt="Selected photograph" hidden /><span id="placeholder"
+                  >Your photo here</span
+                >
+              </div>
+              <div class="caption"><i id="caption">Somewhere</i><small id="country"></small></div>
+            </div>
+            <p id="note"></p>
+          </div>
+          <div class="actions">
+            <button type="submit" id="publish" class="primary">Publish →</button>
+            <button id="save" type="submit">Save draft</button>
+            <button type="button" id="delete" hidden>Delete</button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </fieldset>
+        <p class="hint">
+          Places from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Only the selected
+          town’s coordinates are shared.
+        </p>
+      </form>
+    </main>
+  </body>
+</html>

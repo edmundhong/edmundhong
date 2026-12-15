@@ -3,9 +3,16 @@
   "framework": null,
   "outputDirectory": "public",
   "redirects": [
+    { "source": "/world", "destination": "/#eh-journal", "permanent": false },
+    { "source": "/world/", "destination": "/#eh-journal", "permanent": false },
     { "source": "/mytrips", "destination": "/mytrips/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/journal-api/:path*", "destination": "https://br-small-glitter-binm962u-journal.compute.c-5.ap-southeast-1.aws.neon.tech/:path*" },
+    { "source": "/api/studio-auth/:path*", "destination": "/api/studio-auth?route=:path*" },
+    { "source": "/gift-exchange", "destination": "https://gift-exchange-nine.vercel.app/gift-exchange" },
+    { "source": "/gift-exchange/:path*", "destination": "https://gift-exchange-nine.vercel.app/gift-exchange/:path*" },
+    { "source": "/studio", "destination": "/studio/index.html" },
     { "source": "/colour-hunting", "destination": "/colour-hunting/index.html" },
     { "source": "/colour-hunting/", "destination": "/colour-hunting/index.html" },
     { "source": "/mytrips/", "destination": "https://mytrips-kappa.vercel.app/" },
@@ -28,6 +35,6 @@
       "destination": "https://formula1-dataanalysis.vercel.app/formula1-dataanalysis/:path*"
     }
   ],
-  "installCommand": "",
-  "buildCommand": ""
+  "installCommand": "npm ci --include=dev --ignore-scripts",
+  "buildCommand": "npm run build"
 }

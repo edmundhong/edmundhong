@@ -1,0 +1,551 @@
+body {
+  margin: 0;
+  background: light-dark(#f5f2e9, #191a18);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 3px solid #f75a27;
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  top: 5px;
+  left: 5px;
+  z-index: 10;
+  padding: 10px;
+  background: white;
+  color: black;
+  transform: translateY(-150%);
+}
+.skip-link:focus {
+  transform: none;
+}
+#ed-print {
+  --paper: light-dark(#f5f2e9, #191a18);
+  --ink: light-dark(#171814, #f6f2e8);
+  --soft: light-dark(#51504c, #c3c1b9);
+  --rule: color-mix(in srgb, var(--ink) 24%, transparent);
+  --spot: #ff5426;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    500 15px/1.35 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.025em;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(89%, 1080px);
+  margin: auto;
+  position: relative;
+}
+#ed-print * {
+  box-sizing: border-box;
+}
+#ed-print [hidden] {
+  display: none !important;
+}
+#ed-print :is(button:not(:where(#eh-journal *)), a) {
+  font: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 0;
+  text-align: left;
+}
+#ed-print header,
+#ed-print nav,
+#ed-print .project-title {
+  display: flex;
+  align-items: center;
+}
+#ed-print header,
+#ed-print .project-title {
+  justify-content: space-between;
+}
+#ed-print header {
+  padding: clamp(13px, 2.2cqw, 19px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+#ed-print .mast {
+  font:
+    italic bold clamp(21px, 3.2cqw, 34px)/1 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  gap: 10px;
+}
+#ed-print .burst {
+  display: block;
+  width: 1.05em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--spot) 0deg 14deg, transparent 14deg 30deg);
+  transition: transform 0.5s;
+}
+#ed-print .mast:hover .burst {
+  transform: rotate(100deg);
+}
+#ed-print nav {
+  gap: clamp(15px, 3.3cqw, 40px);
+  font-size: clamp(13px, 1.6cqw, 16px);
+  font-weight: 600;
+}
+#ed-print nav a:hover,
+#ed-print .back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#ed-print nav a span {
+  margin-left: 5px;
+}
+#ed-print .theme {
+  width: 44px;
+  margin: 0 -9px 0 -9px;
+}
+#ed-print .theme span {
+  margin: 0;
+  width: 20px;
+  height: 20px;
+  border: 1.7px solid var(--ink);
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+  transition: transform 0.45s;
+}
+#ed-print .theme:hover span {
+  transform: rotate(180deg);
+}
+#ed-print .spread {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  position: relative;
+  padding: 4.4cqw 0;
+}
+#ed-print .copy {
+  position: relative;
+  z-index: 1;
+}
+#ed-print h1 {
+  font:
+    750 13.15cqw/0.844 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.093em;
+  margin: 0 0 0 -0.052em;
+  padding: 0;
+  color: var(--ink);
+}
+#ed-print h1 span:last-child {
+  color: var(--spot);
+}
+#ed-print p {
+  font:
+    400 clamp(15px, 2.22cqw, 24px)/1.35 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin: 3.15cqw 0 0;
+  max-width: 18.5em;
+  text-wrap: pretty;
+  color: var(--soft);
+  padding-right: 2cqw;
+}
+#ed-print .start {
+  font-size: clamp(13px, 1.66cqw, 17px);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 1.2em;
+  min-height: max(44px, 5.7cqw);
+  border-radius: 100px;
+  gap: 0.75em;
+  transition: transform 0.25s;
+}
+#ed-print .art {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+#ed-print .sun {
+  position: absolute;
+  inset: 6.5% 5% 3.5%;
+  border-radius: 50%;
+  background: var(--spot);
+  transition: background 0.3s;
+}
+#ed-print .art .print {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+#ed-print .art .print img {
+  position: absolute;
+  width: 250%;
+  height: auto;
+  max-width: none;
+  top: -81%;
+  left: -70%;
+  filter: grayscale(1);
+  opacity: 1;
+}
+#ed-print .art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#ed-print .lens {
+  display: none;
+  position: absolute;
+  width: 35%;
+  border: 1px solid #fff;
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px #0003;
+}
+#ed-print .corners i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center/100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center/1px 100% no-repeat;
+}
+#ed-print .corners i:nth-child(1) {
+  left: 0;
+  top: 0;
+}
+#ed-print .corners i:nth-child(2) {
+  right: 0;
+  top: 0;
+}
+#ed-print .corners i:nth-child(3) {
+  left: 0;
+  bottom: 0;
+}
+#ed-print .corners i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+}
+#ed-print .counter {
+  position: absolute;
+  right: 1%;
+  bottom: 7%;
+  font:
+    500 clamp(11px, 1.35cqw, 15px)/1 'Courier New',
+    monospace;
+  letter-spacing: 0.04em;
+  writing-mode: vertical-rl;
+  pointer-events: none;
+}
+#ed-print .proof {
+  position: absolute;
+  bottom: 7%;
+  left: 0.8%;
+  display: grid;
+  pointer-events: none;
+}
+#ed-print .proof span {
+  width: clamp(7px, 1cqw, 11px);
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+#ed-print .proof span:nth-child(2) {
+  opacity: 0.65;
+}
+#ed-print .proof span:nth-child(3) {
+  opacity: 0.36;
+}
+#ed-print .proof span:nth-child(4) {
+  opacity: 0.15;
+}
+#ed-print .proof span:last-child {
+  background: var(--spot);
+}
+#ed-print .project-title {
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1.2cqw;
+}
+#ed-print .project-title h2,
+#ed-print .project-title span {
+  margin: 0;
+  font:
+    600 12px/1.4 'Courier New',
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#ed-print .project-title span {
+  color: var(--soft);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+#ed-print .apps {
+  display: grid;
+  grid-template-columns: 1.17fr 0.89fr 1.06fr 1fr;
+  padding: 2.3cqw 0 3cqw;
+}
+#ed-print .apps a {
+  font-size: clamp(14px, 2.04cqw, 22px);
+  font-weight: 650;
+  gap: 1.35cqw;
+  letter-spacing: -0.045em;
+  justify-content: flex-start;
+  white-space: nowrap;
+}
+#ed-print .apps a + a {
+  border-left: 1px solid var(--rule);
+  padding-left: 2.2cqw;
+}
+#ed-print .apps a:hover .stamp {
+  transform: rotate(10deg) scale(1.13);
+}
+#ed-print .apps .stamp {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 4.8cqw;
+  height: 4.8cqw;
+  transition: transform 0.28s;
+}
+#ed-print .chroma i {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 17.5%;
+  background: #ff5223;
+  opacity: 0.91;
+}
+#ed-print .chroma i + i {
+  top: 32%;
+  left: 0;
+  background: #3353fa;
+}
+#ed-print .chroma i:last-child {
+  left: 35%;
+  background: #ffca0b;
+}
+#ed-print .bill {
+  transform: rotate(-12deg);
+  background:
+    repeating-linear-gradient(#152c16 0 8%, transparent 8% 30%) 50% 50%/46% 56% no-repeat,
+    #7fcb7e;
+  clip-path: polygon(
+    12% 0,
+    25% 8%,
+    38% 0,
+    50% 8%,
+    62% 0,
+    75% 8%,
+    88% 0,
+    88% 100%,
+    75% 92%,
+    62% 100%,
+    50% 92%,
+    38% 100%,
+    25% 92%,
+    12% 100%
+  );
+}
+#ed-print .check {
+  transform: rotate(-8deg) skewY(-6deg);
+  background: repeating-conic-gradient(#171819 0% 25%, #fcfaf2 25% 50%) 0 0/40% 50%;
+  clip-path: polygon(0 3%, 100% 16%, 100% 100%, 0 87%);
+}
+#ed-print .box {
+  transform: rotate(9deg);
+  background: linear-gradient(90deg, #ef3f33 41%, #ffcb35 41% 59%, #ef3f33 59%) center 98%/86% 67%
+    no-repeat;
+}
+#ed-print .box i {
+  position: absolute;
+  inset: 29% 0 49%;
+  background: linear-gradient(90deg, #fa5141 42%, #ffcb35 42% 58%, #fa5141 58%);
+  box-shadow: 0 2px #3002;
+}
+#ed-print .box:before,
+#ed-print .box:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  width: 25%;
+  height: 22%;
+  border: 0.42cqw solid #ffb91e;
+  border-radius: 60% 60% 0;
+  transform: rotate(15deg);
+}
+#ed-print .box:after {
+  left: 48%;
+  transform: scaleX(-1) rotate(15deg);
+}
+#ed-print .back {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 1.2cqw;
+}
+@container (max-width:660px) {
+  #ed-print .apps {
+    grid-template-columns: 1.1fr 1fr;
+    row-gap: 12px;
+  }
+  #ed-print .apps a {
+    gap: 10px;
+    font-size: clamp(14px, 3.8cqw, 17px);
+  }
+  #ed-print .apps a:nth-child(3) {
+    border: 0;
+    padding: 0;
+  }
+  #ed-print .apps a:nth-child(even) {
+    padding-left: 4cqw;
+  }
+  #ed-print .apps .stamp {
+    width: clamp(26px, 8cqw, 36px);
+    height: clamp(26px, 8cqw, 36px);
+  }
+}
+@container (max-width:530px) {
+  #ed-print .spread {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 7cqw 0 5cqw;
+    gap: 5cqw;
+  }
+  #ed-print h1,
+  #ed-print .inside h1 {
+    font-size: 15.15cqw;
+    line-height: 0.96;
+  }
+  #ed-print h1 br {
+    display: none;
+  }
+  #ed-print h1 .second {
+    color: var(--ink);
+  }
+  #ed-print p {
+    font-size: clamp(15px, 4.65cqw, 19px);
+    padding: 0;
+    max-width: 23em;
+    margin-top: 4cqw;
+  }
+  #ed-print .art {
+    width: min(84cqw, 330px);
+    align-self: center;
+  }
+  #ed-print .back {
+    min-height: 30px;
+    margin: 0 0 4cqw;
+  }
+  #ed-print .mast {
+    gap: 6px;
+    font-size: clamp(18px, 5.7cqw, 24px);
+  }
+  #ed-print nav {
+    font-size: 12px;
+    gap: 12px;
+  }
+  #ed-print nav a span {
+    margin-left: 3px;
+  }
+  #ed-print .project-title {
+    padding: 2cqw 0;
+  }
+  #ed-print .apps {
+    padding: 3.5cqw 0 5cqw;
+    row-gap: 6px;
+  }
+  #ed-print .box:before,
+  #ed-print .box:after {
+    border-width: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ed-print * {
+    transition: none !important;
+  }
+}
+
+#ed-print .art canvas:not(.ready) {
+  display: none;
+}
+#ed-print .art:has(canvas.ready) img {
+  visibility: hidden;
+}
+#ed-print .back {
+  width: fit-content;
+}
+#ed-print .start {
+  margin-top: 3cqw;
+  width: fit-content;
+}
+#ed-print footer {
+  display: flex;
+  gap: 4px clamp(12px, 2.5cqw, 30px);
+  flex-wrap: wrap;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  padding: 16px 0 28px;
+  font-size: 14px;
+}
+#ed-print footer span {
+  margin-right: auto;
+}
+#ed-print footer a:hover,
+#ed-print .project-title a:hover {
+  text-decoration: underline;
+}
+#ed-print .project-title a {
+  min-height: auto;
+}
+#ed-print .spread.inside h1 {
+  font-size: 10cqw;
+}
+@container (max-width:530px) {
+  #ed-print .spread.inside h1 {
+    font-size: 15.15cqw;
+  }
+  #ed-print footer span {
+    width: 100%;
+  }
+  #ed-print footer a {
+    font-size: 12px;
+  }
+}
+@container (max-width:320px) {
+  #ed-print nav {
+    gap: 8px;
+  }
+  #ed-print .mast {
+    font-size: 16px;
+  }
+  #ed-print .apps a {
+    gap: 5px;
+    font-size: 13px;
+  }
+}

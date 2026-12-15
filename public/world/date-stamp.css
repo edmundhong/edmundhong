@@ -1,0 +1,21 @@
+.photo-frame {
+  display: block;
+  position: relative;
+}
+.date-stamp {
+  position: absolute;
+  right: calc(50% - var(--photo-width) * 0.463);
+  bottom: calc(50% - var(--photo-height) * 0.45);
+  width: min(clamp(64px, 23%, 94px), var(--photo-width) * 0.48);
+  opacity: 0.78;
+  pointer-events: none;
+  filter: drop-shadow(0 0.5px 1px #280b04) drop-shadow(0 0 1px #ff58256b);
+}
+.date-stamp svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #ff794b;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}

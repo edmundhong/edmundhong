@@ -262,12 +262,6 @@
   width: 100%;
   white-space: pre-wrap;
 }
-#eh-journal .coords {
-  border-top: 1px solid #bbb6a4;
-  padding-top: 3%;
-  width: 100%;
-  margin-top: auto;
-}
 #eh-journal .controls {
   gap: 6px;
   margin: 4.4cqw auto 0;

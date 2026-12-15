@@ -1,4 +1,5 @@
 import { globe } from './globe.js';
+import { stampPhoto } from './date-stamp.js';
 import { connect, list, photo } from './store.js';
 
 const root = document.getElementById('eh-journal');
@@ -23,7 +24,12 @@ function flip(on) {
   q('.flip').textContent = on ? 'See the photo ↻' : 'Read the story ↻';
   q('.print').setAttribute(
     'aria-label',
-    on ? 'Show photo. ' + rows[index].story : 'Read the story from ' + rows[index].place,
+    on
+      ? 'Show photo. ' + rows[index].story
+      : 'Read the story from ' +
+          rows[index].place +
+          ', ' +
+          format.format(new Date(rows[index].taken_on)),
   );
 }
 
@@ -43,6 +49,7 @@ async function showPhoto(n) {
   const item = rows[index];
   frame = n;
   const img = q('.shot');
+  q('.date-stamp').hidden = true;
   img.removeAttribute('src');
   q('.stamp img').removeAttribute('src');
   img.alt = 'Loading photograph…';
@@ -55,7 +62,11 @@ async function showPhoto(n) {
     const file = await photo(db, item.id, item.photos[n]);
     if (request !== serial) return;
     activeURL = URL.createObjectURL(file);
-    img.onload = () => img.classList.toggle('portrait', img.naturalWidth < img.naturalHeight);
+    img.onload = () => {
+      if (request !== serial) return;
+      img.classList.toggle('portrait', img.naturalWidth < img.naturalHeight);
+      stampPhoto(img, item.taken_on);
+    };
     img.src = q('.stamp img').src = activeURL;
     img.alt = item.place + ', ' + item.country + ', photograph ' + (frame + 1);
   } catch {
@@ -72,7 +83,6 @@ function show(i, instant = false) {
   q('.country').textContent = row.country;
   q('.from').textContent = 'From ' + row.place;
   q('.story').textContent = row.story;
-  q('.coords').textContent = format.format(new Date(row.taken_on));
   q('.number').textContent = [index + 1, rows.length]
     .map((n) => String(n).padStart(2, '0'))
     .join(' / ');

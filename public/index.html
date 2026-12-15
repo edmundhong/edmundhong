@@ -25,6 +25,7 @@
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/portrait.js"></script>
     <link rel="stylesheet" href="/world/journal.css" />
+    <link rel="stylesheet" href="/world/date-stamp.css" />
     <script type="module" src="/journal-build/world.js"></script>
   </head>
   <body>
@@ -113,14 +114,17 @@
             <div class="photos" hidden>
               <button class="print" aria-label="Turn over to read the story">
                 <span class="front">
-                  <img class="shot" alt="" />
+                  <span class="photo-frame">
+                    <img class="shot" alt="" />
+                    <time class="date-stamp" hidden></time>
+                  </span>
                   <span class="label"
                     ><span class="place"></span><span class="country mono"></span
                   ></span>
                 </span>
                 <span class="reverse" hidden>
                   <span class="stamp"><img alt="" /></span><span class="from mono"></span>
-                  <span class="story"></span><span class="coords mono"></span>
+                  <span class="story"></span>
                 </span>
               </button>
               <div class="controls">

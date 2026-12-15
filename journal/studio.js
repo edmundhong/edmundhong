@@ -1,4 +1,5 @@
 import { createAuthClient } from '@neon/auth';
+import { stampPhoto } from './date-stamp.js';
 import { connect, list, photo, save, remove } from './store.js';
 import { prepare, suggest, cities, dateString, findCities } from './photos.js';
 import { draft } from './draft.js';
@@ -153,6 +154,7 @@ async function previewPhoto() {
   const request = ++loadingPhoto;
   const image = images[selected];
   const cover = $('cover');
+  document.querySelector('.date-stamp').hidden = true;
   cover.hidden = true;
   URL.revokeObjectURL(previewURL);
   $('placeholder').hidden = false;
@@ -161,6 +163,9 @@ async function previewPhoto() {
   try {
     const blob = image.full || (await photo(db, active.id, image.key));
     if (request !== loadingPhoto) return;
+    cover.onload = () => {
+      if (request === loadingPhoto) stampPhoto(cover, $('date').value);
+    };
     cover.src = previewURL = URL.createObjectURL(blob);
     cover.hidden = false;
     $('placeholder').hidden = true;
@@ -269,6 +274,9 @@ $('back').onclick = async () => {
   await library();
 };
 for (const id of ['story', 'date', 'place']) $(id).oninput = changed;
+$('date').addEventListener('input', () => {
+  if (!$('cover').hidden) stampPhoto($('cover'), $('date').value);
+});
 $('search').oninput = async () => {
   const term = $('search').value;
   $('matches').replaceChildren();

@@ -41,15 +41,23 @@ export function cities() {
 }
 
 export function nearest(rows, latitude, longitude) {
-  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  if (
+    !Number.isFinite(latitude) ||
+    Math.abs(latitude) > 90 ||
+    !Number.isFinite(longitude) ||
+    Math.abs(longitude) > 180
+  )
+    return null;
+  // Compare haversines so even remote shots get the nearest label across the date line.
+  const rad = Math.PI / 180;
+  const factor = Math.cos(latitude * rad);
   let candidate,
-    best = 1;
-  const factor = Math.cos((latitude * Math.PI) / 180);
+    best = Infinity;
   for (const row of rows) {
-    const dy = latitude - row[2];
-    if (Math.abs(dy) > 1) continue;
-    const dx = (((longitude - row[3] + 540) % 360) - 180) * factor;
-    const distance = dx * dx + dy * dy;
+    const dy = Math.sin(((latitude - row[2]) * rad) / 2);
+    if (dy * dy >= best) continue;
+    const dx = Math.sin(((longitude - row[3]) * rad) / 2);
+    const distance = dy * dy + factor * Math.cos(row[2] * rad) * dx * dx;
     if (distance < best) {
       best = distance;
       candidate = row;
@@ -68,14 +76,18 @@ export function dateString(date) {
 
 export async function suggest(file) {
   const metadata = await exifr.parse(file, { tiff: true, exif: true, gps: true }).catch(() => null);
-  const date = metadata?.DateTimeOriginal;
-  const city = Number.isFinite(metadata?.latitude)
-    ? nearest(await cities(), metadata.latitude, metadata.longitude)
-    : null;
-  return { date: date instanceof Date && !isNaN(date) ? dateString(date) : '', city };
+  const { DateTimeOriginal: date, latitude, longitude } = metadata || {};
+  const town =
+    Number.isFinite(latitude) && Number.isFinite(longitude)
+      ? nearest(await cities(), latitude, longitude)
+      : null;
+  return {
+    date: date instanceof Date && !isNaN(date) ? dateString(date) : '',
+    pin: town ? { ...town, latitude, longitude, town } : null,
+  };
 }
 
-// Decode locally, then encode fresh pixels. Original bytes and EXIF never go to storage.
+// Encode fresh pixels without EXIF. The pin is saved separately on the postcard.
 function jpeg(image, max, quality) {
   const canvas = document.createElement('canvas');
   const scale = Math.min(1, max / Math.max(image.width, image.height));

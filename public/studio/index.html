@@ -87,7 +87,7 @@
                 placeholder="Search for a city or town"
             /></label>
             <div id="matches"></div>
-            <p id="suggestion" class="hint"></p>
+            <p id="suggestion" class="hint" aria-live="polite"></p>
             <label
               >Postcard title<input
                 id="place"
@@ -126,8 +126,9 @@
         </fieldset>
         <p class="hint">
           Places from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> ·
-          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Only the selected
-          town’s coordinates are shared.
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Published pins are
+          public. New postcards use the first photo’s GPS location when available. Select a town
+          manually to share its centre instead.
         </p>
       </form>
     </main>

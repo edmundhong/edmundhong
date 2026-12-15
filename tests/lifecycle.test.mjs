@@ -48,8 +48,8 @@ test('SDK uploads, drafts, publishing, conflicts, unpublishing and cleanup', asy
   const fields = {
     place: 'Venice',
     country: 'Italy',
-    latitude: 45,
-    longitude: 12,
+    latitude: 45.43428371,
+    longitude: 12.33892618,
     taken_on: '2026-01-01',
     story: 'A sunny day',
     published: false,
@@ -67,7 +67,10 @@ test('SDK uploads, drafts, publishing, conflicts, unpublishing and cleanup', asy
   await assert.rejects(visitor('/postcards', 'PUT', { ...row, published: true }));
   const images = row.photos.map((key) => ({ key }));
   const published = await save(admin, row, { ...fields, published: true }, images);
-  assert.equal((await list(visitor)).length, 1);
+  const visible = await list(visitor);
+  assert.equal(visible.length, 1);
+  assert.equal(visible[0].latitude, fields.latitude);
+  assert.equal(visible[0].longitude, fields.longitude);
   assert.equal((await photo(visitor, row.id, row.photos[1], true)).size, 4);
   await assert.rejects(save(admin, row, fields, images), /changed elsewhere/);
   const draft = await save(admin, published.row, fields, images.slice(0, 1));

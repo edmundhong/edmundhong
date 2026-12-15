@@ -209,6 +209,12 @@ function renderPhotos() {
     });
     cover.disabled = !index;
     const drop = button('Remove', () => {
+      if (image.pinSource && locationChoice?.town) {
+        if ($('place').value === locationChoice.place) $('place').value = '';
+        $('search').value = '';
+        $('suggestion').replaceChildren();
+        locationChoice = null;
+      }
       images.splice(index, 1);
       selected = 0;
       renderPhotos();
@@ -219,12 +225,24 @@ function renderPhotos() {
   });
   previewPhoto();
 }
-function choose(city) {
-  locationChoice = city;
-  $('search').value = city.label;
-  $('place').value = city.place;
+function choose(pin, title = pin.place) {
+  locationChoice = pin;
+  $('search').value = pin.label;
+  $('place').value = title;
   $('matches').replaceChildren();
-  $('suggestion').textContent = 'Pin at ' + city.label;
+  const hint = $('suggestion');
+  const coords = pin.latitude.toFixed(6) + ', ' + pin.longitude.toFixed(6);
+  if (pin.town) {
+    hint.textContent = 'Publishing shares the photo’s GPS location (' + coords + '). ';
+    hint.append(
+      button('Use town centre', () => {
+        choose(pin.town, $('place').value);
+        changed();
+      }),
+    );
+  } else {
+    hint.textContent = (pin.saved ? 'Saved pin' : 'Town centre') + ' (' + coords + ')';
+  }
 }
 
 async function openEditor(row, restore = false) {
@@ -245,14 +263,15 @@ async function openEditor(row, restore = false) {
   locationChoice = null;
   $('suggestion').textContent = $('draft').textContent = '';
   $('matches').replaceChildren();
-  const city = restore ? local.locationChoice : row;
-  if (city)
+  if (restore && local.locationChoice) choose(local.locationChoice);
+  else if (!restore && row)
     choose({
-      place: city.place,
-      country: city.country,
-      latitude: city.latitude,
-      longitude: city.longitude,
-      label: city.label || city.place + ', ' + city.country,
+      place: row.place,
+      country: row.country,
+      latitude: row.latitude,
+      longitude: row.longitude,
+      label: row.place + ', ' + row.country,
+      saved: true,
     });
   $('date').value = restore ? local.date : row?.taken_on || dateString(new Date());
   $('place').value = restore ? local.place : row?.place || '';
@@ -316,7 +335,10 @@ $('upload').onchange = async () => {
         const image = await prepare(file);
         if (!images.length && !active) {
           const hint = await suggest(file).catch(() => null);
-          if (!locationChoice && hint?.city) choose(hint.city);
+          if (!locationChoice && hint?.pin) {
+            image.pinSource = true;
+            choose(hint.pin);
+          }
           if (hint?.date && $('date').value === dateString(new Date())) $('date').value = hint.date;
         }
         images.push(image);
